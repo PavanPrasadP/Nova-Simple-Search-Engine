@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#171717">
+    <meta name="description" content="NOVA Search — a calm, personal starting point for the web.">
+    <title>NOVA Search — Search the web, simply</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand brand-small" href="./" aria-label="NOVA Search home">
+          <span class="brand-mark" aria-hidden="true"><span></span></span>
+          <span>NOVA</span>
+        </a>
+        <nav class="topbar-links" aria-label="Main navigation">
+          <a href="#about">About</a>
+          <a href="https://github.com" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+        </nav>
+        <div class="topbar-actions">
+          <div class="time-card" role="group" aria-label="Current local time and date">
+            <time class="clock" id="clock">--:--</time>
+            <span class="time-separator" aria-hidden="true"></span>
+            <time class="date-display" id="date">Loading date...</time>
+          </div>
+          <button class="icon-button theme-toggle" type="button" aria-label="Switch to light mode" title="Switch theme">
+            <svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.1A8.3 8.3 0 0 1 8.9 3.8 8.4 8.4 0 1 0 20.2 15.1Z"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <main>
+        <section class="hero" aria-labelledby="greeting">
+          <div class="hero-content">
+            <div class="welcome-copy">
+              <p class="eyebrow" id="time-greeting">GOOD DAY</p>
+              <h1>NOVA</h1>
+              <p class="tagline"> Simply Search </p>
+            </div>
+
+            <div class="search-wrap">
+              <form class="search-form" role="search" novalidate>
+                <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.2 4.2"/></svg>
+                <label class="sr-only" for="search-input">Search Google or enter a URL</label>
+                <input id="search-input" name="q" type="search" placeholder="Search Google or enter a URL..." autocomplete="off" spellcheck="false">
+                <button class="clear-button" type="button" aria-label="Clear search" hidden>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+                </button>
+                <span class="search-divider" aria-hidden="true"></span>
+                <span class="shortcut-hint" aria-hidden="true">/</span>
+                <button class="search-button" type="submit" aria-label="Search">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+                </button>
+              </form>
+              <p class="search-note">Press <kbd>/</kbd> to focus <span aria-hidden="true">·</span> Enter to search</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="shortcuts-section" id="shortcuts" aria-labelledby="shortcuts-title">
+          <div class="section-heading">
+            <div>
+              <h2 id="shortcuts-title">Quick Access</h2>
+            </div>
+            <button class="add-shortcut" type="button" aria-label="Add a custom shortcut">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+              <span>Add shortcut</span>
+            </button>
+          </div>
+
+          <div class="shortcut-grid" id="shortcut-grid" aria-live="polite">
+            <a class="shortcut-card" href="https://www.youtube.com" target="_blank" rel="noopener noreferrer">
+              <span class="shortcut-icon youtube-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M21.2 7.1a2.8 2.8 0 0 0-2-2C17.5 4.6 12 4.6 12 4.6s-5.5 0-7.2.5a2.8 2.8 0 0 0-2 2A29 29 0 0 0 2.3 12c0 1.7.2 3.4.5 4.9a2.8 2.8 0 0 0 2 2c1.7.5 7.2.5 7.2.5s5.5 0 7.2-.5a2.8 2.8 0 0 0 2-2c.3-1.5.5-3.2.5-4.9s-.2-3.4-.5-4.9ZM10 15.3V8.7l5.8 3.3-5.8 3.3Z"/></svg>
+              </span><span class="shortcut-name">YouTube</span><span class="shortcut-arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="shortcut-card" href="https://github.com" target="_blank" rel="noopener noreferrer">
+              <span class="shortcut-icon github-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 2.8a9.3 9.3 0 0 0-2.9 18.1c.5.1.6-.2.6-.4v-1.7c-2.6.6-3.2-1.1-3.2-1.1-.4-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.8.8.1-.6.4-1.1.6-1.3-2.1-.2-4.3-1.1-4.3-4.6 0-1 .4-1.9 1-2.5-.1-.2-.4-1.2.1-2.5 0 0 .8-.3 2.6 1a9 9 0 0 1 4.7 0c1.8-1.3 2.6-1 2.6-1 .5 1.3.2 2.3.1 2.5.6.6 1 1.5 1 2.5 0 3.5-2.2 4.4-4.3 4.6.3.3.6.8.6 1.6v2.7c0 .2.2.5.6.4A9.3 9.3 0 0 0 12 2.8Z"/></svg>
+              </span><span class="shortcut-name">GitHub</span><span class="shortcut-arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="shortcut-card" href="https://mail.google.com" target="_blank" rel="noopener noreferrer">
+              <span class="shortcut-icon gmail-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M3.5 6.7A2.2 2.2 0 0 1 5.7 4.5h12.6a2.2 2.2 0 0 1 2.2 2.2v10.6a2.2 2.2 0 0 1-2.2 2.2H5.7a2.2 2.2 0 0 1-2.2-2.2V6.7Z"/><path d="m4.2 6 7.8 6.1L19.8 6M4 18V7m16 11V7"/></svg>
+              </span><span class="shortcut-name">Gmail</span><span class="shortcut-arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="shortcut-card" href="https://www.instagram.com" target="_blank" rel="noopener noreferrer">
+              <span class="shortcut-icon instagram-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><rect x="3.7" y="3.7" width="16.6" height="16.6" rx="4.8"/><circle cx="12" cy="12" r="3.8"/><circle class="instagram-dot" cx="17.5" cy="6.8" r="1"/></svg>
+              </span><span class="shortcut-name">Instagram</span><span class="shortcut-arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="shortcut-card" href="https://chatgpt.com" target="_blank" rel="noopener noreferrer">
+              <span class="shortcut-icon chatgpt-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 3.2a4.2 4.2 0 0 0-4 2.8 4 4 0 0 0-4.1 2.4 4.1 4.1 0 0 0 .8 4.7A4.1 4.1 0 0 0 6 18a4.2 4.2 0 0 0 4.2 2.2 4.1 4.1 0 0 0 3.7.2 4.2 4.2 0 0 0 2.1-3.7 4.2 4.2 0 0 0 2.8-3.4 4.1 4.1 0 0 0-1.4-3.9 4.1 4.1 0 0 0-2-4.3A4.2 4.2 0 0 0 12 3.2Z"/><path d="m8 6 8.2 4.7m-11.5 2 8.2-4.8m-7 9.7V8.1m12.2 8.3-8.2-4.7m5.4 6.1V8.3"/></svg>
+              </span><span class="shortcut-name">ChatGPT</span><span class="shortcut-arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="shortcut-card" href="https://drive.google.com" target="_blank" rel="noopener noreferrer">
+              <span class="shortcut-icon drive-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="m8.1 3.8-6 10.4 3.1 5.4 6-10.4-3.1-5.4Z"/><path d="m8.1 3.8 6.2.1 6 10.3-6.2-.1-6-10.3Z"/><path d="m2.1 14.2 3.1 5.4h12.1l3-5.4H2.1Z"/></svg>
+              </span><span class="shortcut-name">Google Drive</span><span class="shortcut-arrow" aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer" id="about">
+        <span>A simple place to start your day.</span>
+        <span>NOVA Search</span>
+      </footer>
+    </div>
+
+    <dialog class="shortcut-dialog" aria-labelledby="dialog-title">
+      <form class="shortcut-form">
+        <div class="dialog-heading">
+          <div>
+            <p class="section-kicker">MAKE IT YOURS</p>
+            <h2 id="dialog-title">Add a shortcut</h2>
+          </div>
+          <button class="icon-button close-dialog" type="button" aria-label="Close dialog">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+          </button>
+        </div>
+        <label for="shortcut-name">Name</label>
+        <input id="shortcut-name" name="name" type="text" maxlength="32" placeholder="e.g. My portfolio" required>
+        <label for="shortcut-url">Website URL</label>
+        <input id="shortcut-url" name="url" type="text" inputmode="url" placeholder="e.g. example.com" autocomplete="url" required>
+        <p class="form-error" id="form-error" role="alert"></p>
+        <div class="dialog-actions">
+          <button class="cancel-button" type="button">Cancel</button>
+          <button class="save-button" type="submit">Add shortcut <span aria-hidden="true">→</span></button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>
